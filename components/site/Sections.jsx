@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Quote as QuoteIcon, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MISSION, ABHIJITNATH_INTRO, SATURDAY_MEDITATION, PATHS, SATSANGS, EVENTS, QUOTES, TESTIMONIALS } from '@/lib/content';
+import { MISSION, ABHIJITNATH_INTRO, SATURDAY_MEDITATION, PATHS, SATSANGS, EVENTS, QUOTES, TESTIMONIALS, SITE } from '@/lib/content';
 import { Reveal, Stagger, Item } from './Reveal';
 
 export function MissionBand() {
@@ -48,7 +48,7 @@ export function AbhijitnathBand() {
       <div className="container relative grid lg:grid-cols-12 gap-12 items-center">
         <Reveal className="lg:col-span-5 relative">
           <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden ring-gold">
-            <Image src={ABHIJITNATH_INTRO ? "https://images.unsplash.com/photo-1615260478820-ddc3a5051ff2" : ''} alt="Meditation" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <Image src={SITE.dadaPortrait} alt="Himalayan Kriya Yogi Abhijitnath Dada" fill className="object-cover object-[60%_30%]" sizes="(min-width: 1024px) 40vw, 100vw" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 text-cream-50">
               <div className="text-[11px] uppercase tracking-[0.3em] text-gold">{ABHIJITNATH_INTRO.pretitle}</div>
@@ -106,10 +106,10 @@ export function SaturdayBand() {
   );
 }
 
-function nextSaturday7pmIST() {
-  // 7pm IST = 13:30 UTC
+function nextSaturday530pmIST() {
+  // 5:30pm IST = 12:00 UTC
   const now = new Date();
-  const target = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 13, 30, 0));
+  const target = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 12, 0, 0));
   while (target.getUTCDay() !== 6 || target.getTime() <= now.getTime()) {
     target.setUTCDate(target.getUTCDate() + 1);
   }
@@ -119,7 +119,7 @@ function nextSaturday7pmIST() {
 function Countdown() {
   const [t, setT] = useState({ d: 0, h: 0, m: 0, s: 0 });
   useEffect(() => {
-    const target = nextSaturday7pmIST();
+    const target = nextSaturday530pmIST();
     const tick = () => {
       const diff = Math.max(0, target.getTime() - Date.now());
       const d = Math.floor(diff / 86400000);

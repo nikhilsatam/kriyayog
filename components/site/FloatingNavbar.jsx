@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { Menu, X, Globe, ChevronDown } from 'lucide-react';
 import { NAV, SITE } from '@/lib/content';
@@ -23,9 +24,9 @@ export default function FloatingNavbar() {
       <div className="container">
         <nav className={`flex items-center justify-between rounded-2xl px-4 md:px-6 py-3 transition-all duration-500 ${scrolled ? 'glass-warm shadow-[0_20px_60px_-30px_rgba(210,57,26,0.45)]' : 'bg-transparent'}`}>
           <Link href="/" className="flex items-center gap-3 group">
-            <span className="relative grid place-items-center w-10 h-10 rounded-full bg-gradient-to-br from-saffron via-gold to-saffron text-white font-serif text-lg shadow-[0_8px_24px_-6px_rgba(210,57,26,0.7)]">
+            <span className="relative grid place-items-center w-11 h-11 rounded-full overflow-hidden ring-1 ring-saffron/30 shadow-[0_8px_24px_-6px_rgba(210,57,26,0.5)]">
               <span className="absolute inset-0 rounded-full animate-glow-pulse bg-gold/40 blur-md -z-10" />
-              ॐ
+              <Image src={SITE.logo} alt="MJKYP" width={44} height={44} className="object-cover" />
             </span>
             <div className="leading-tight">
               <div className="font-serif text-lg tracking-tight text-ink">{SITE.name}</div>

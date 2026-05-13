@@ -45,7 +45,7 @@ export default function Hero() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2 }} className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-saffron/30 bg-cream-50/60 backdrop-blur px-4 py-1.5 mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />
-            <span className="text-[11px] tracking-[0.24em] uppercase text-saffron-600">Live every Saturday · 7 PM IST</span>
+            <span className="text-[11px] tracking-[0.24em] uppercase text-saffron-600">Live every Saturday · 5:30 PM IST</span>
           </div>
           <h1 className="font-serif text-5xl md:text-7xl lg:text-[88px] leading-[0.95] text-ink text-balance">
             Return to the <span className="text-gradient-saffron italic">silence</span><br />

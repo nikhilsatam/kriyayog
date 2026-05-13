@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { SITE, NAV } from '@/lib/content';
 import { Instagram, Youtube, Facebook, MessageCircle, Mail } from 'lucide-react';
 
@@ -11,7 +12,9 @@ export default function Footer() {
         <div className="grid lg:grid-cols-4 gap-12">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3">
-              <span className="grid place-items-center w-12 h-12 rounded-full bg-gradient-to-br from-saffron to-gold text-white font-serif text-xl">ॐ</span>
+              <span className="relative grid place-items-center w-14 h-14 rounded-full overflow-hidden ring-1 ring-gold/40 shadow-[0_10px_30px_-10px_rgba(255,207,0,0.5)]">
+                <Image src={SITE.logo} alt="MJKYP" width={56} height={56} className="object-cover" />
+              </span>
               <div>
                 <div className="font-serif text-2xl">{SITE.name}</div>
                 <div className="text-xs uppercase tracking-[0.22em] text-gold/80">{SITE.fullName}</div>
