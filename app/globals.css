@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;600&family=Tiro+Devanagari+Sanskrit&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 50% 96%;       /* cream */
+    --foreground: 24 30% 12%;       /* deep ink */
+    --card: 38 60% 98%;
+    --card-foreground: 24 30% 12%;
+    --popover: 38 60% 98%;
+    --popover-foreground: 24 30% 12%;
+    --primary: 12 78% 46%;          /* saffron #d2391a */
+    --primary-foreground: 38 60% 98%;
+    --secondary: 48 100% 50%;       /* gold #FFCF00 */
+    --secondary-foreground: 24 30% 12%;
+    --muted: 38 35% 92%;
+    --muted-foreground: 24 15% 38%;
+    --accent: 48 100% 92%;
+    --accent-foreground: 24 30% 12%;
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 38 60% 98%;
+    --border: 38 25% 86%;
+    --input: 38 25% 86%;
+    --ring: 12 78% 46%;
+    --radius: 0.75rem;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Inter', sans-serif;
+    --font-hand: 'Caveat', cursive;
+    --font-deva: 'Tiro Devanagari Sanskrit', serif;
+  }
+  .dark {
+    --background: 24 25% 8%;
+    --foreground: 38 50% 92%;
+    --card: 24 25% 10%;
+    --card-foreground: 38 50% 92%;
+    --primary: 12 78% 56%;
+    --primary-foreground: 24 25% 8%;
+    --secondary: 48 100% 55%;
+    --secondary-foreground: 24 25% 8%;
+    --muted: 24 15% 18%;
+    --muted-foreground: 38 25% 70%;
+    --border: 24 15% 22%;
+  }
+  html, body { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1,h2,h3,h4 { font-family: var(--font-serif); letter-spacing: -0.01em; }
+  ::selection { background: #FFCF00; color: #1B1410; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .bg-paper {
+    background-color: #FAF5EB;
+    background-image:
+      radial-gradient(ellipse at top, rgba(255,207,0,0.10), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(210,57,26,0.08), transparent 60%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.30  0 0 0 0 0.18  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .bg-paper-dark {
+    background: linear-gradient(180deg,#1B1410 0%,#2A1F18 100%);
+  }
+  .text-gradient-saffron {
+    background: linear-gradient(135deg,#d2391a 0%,#FFCF00 50%,#d2391a 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+  .ring-gold { box-shadow: 0 0 0 1px rgba(255,207,0,.5), 0 10px 60px -10px rgba(210,57,26,.35); }
+  .divider-om { display:flex; align-items:center; gap:1rem; color:#d2391a; }
+  .divider-om::before, .divider-om::after { content:''; height:1px; flex:1; background:linear-gradient(90deg,transparent,#d2391a,transparent); }
+  .scroll-hide::-webkit-scrollbar { display:none; }
+  .scroll-hide { scrollbar-width:none; }
+  .glass-warm { background: rgba(255,252,246,0.65); backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(210,57,26,0.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
