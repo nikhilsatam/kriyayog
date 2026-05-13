@@ -97,8 +97,28 @@ export default function Hero() {
                   <span className="text-[10px] uppercase tracking-[0.22em] text-saffron-600 font-medium">Live Satsang</span>
                 </div>
               </div>
-              {/* Floating Om chip */}
-              <div className="absolute -bottom-6 -left-6 w-24 h-24 rounded-2xl bg-cream-50 border border-saffron/20 shadow-2xl grid place-items-center font-deva text-3xl text-saffron rotate-[-6deg]">ॐ</div>
+              {/* Floating Lotus accent (right side) */}
+              <div className="absolute -bottom-8 -right-8 w-28 h-28 rounded-full bg-cream-50 border border-saffron/20 shadow-2xl grid place-items-center rotate-[8deg]">
+                <svg viewBox="0 0 64 64" className="w-16 h-16" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="lotusGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#FFCF00" />
+                      <stop offset="100%" stopColor="#d2391a" />
+                    </linearGradient>
+                  </defs>
+                  <g fill="url(#lotusGrad)" stroke="#d2391a" strokeWidth="0.8" strokeLinejoin="round">
+                    {/* outer petals */}
+                    <path d="M32 56 C 14 50 6 36 8 22 C 18 28 26 36 32 48 Z" opacity="0.55" />
+                    <path d="M32 56 C 50 50 58 36 56 22 C 46 28 38 36 32 48 Z" opacity="0.55" />
+                    {/* mid petals */}
+                    <path d="M32 54 C 20 48 14 36 16 24 C 24 30 30 38 32 48 Z" opacity="0.78" />
+                    <path d="M32 54 C 44 48 50 36 48 24 C 40 30 34 38 32 48 Z" opacity="0.78" />
+                    {/* center petal */}
+                    <path d="M32 52 C 28 44 28 32 32 18 C 36 32 36 44 32 52 Z" />
+                  </g>
+                  <ellipse cx="32" cy="52" rx="14" ry="2" fill="#d2391a" opacity="0.25" />
+                </svg>
+              </div>
             </motion.div>
           </motion.div>
         </div>

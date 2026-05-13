@@ -40,7 +40,7 @@ const Page = () => {
             <div className="flex gap-2 overflow-x-auto scroll-hide">
               <Chip active={active === 'all'} onClick={() => setActive('all')}>All</Chip>
               {KNOWLEDGE_SECTIONS.map(s => (
-                <Chip key={s.id} active={active === s.id} onClick={() => setActive(s.id)}>{s.icon} {s.title}</Chip>
+                <Chip key={s.id} active={active === s.id} onClick={() => setActive(s.id)}>{s.title}</Chip>
               ))}
             </div>
           </div>
@@ -53,7 +53,7 @@ const Page = () => {
             <div className="text-xs uppercase tracking-[0.25em] text-saffron mb-4">On this page</div>
             <ul className="space-y-2">
               {KNOWLEDGE_SECTIONS.map(s => (
-                <li key={s.id}><a href={`#${s.id}`} className="text-ink-500 hover:text-saffron text-sm flex items-center gap-2"><span>{s.icon}</span> {s.title}</a></li>
+                <li key={s.id}><a href={`#${s.id}`} className="text-ink-500 hover:text-saffron text-sm flex items-center gap-2"><span className="inline-block w-1 h-1 rounded-full bg-saffron/60" /> {s.title}</a></li>
               ))}
             </ul>
             <div className="mt-10 rounded-2xl bg-cream-50 border border-saffron/15 p-5">
@@ -70,7 +70,7 @@ const Page = () => {
               <section key={s.id} id={s.id} className="scroll-mt-28">
                 <Reveal>
                   <div className="flex items-baseline gap-3 mb-6">
-                    <span className="text-2xl">{s.icon}</span>
+                    <span className="font-serif text-saffron text-3xl tabular-nums">0{KNOWLEDGE_SECTIONS.findIndex(x => x.id === s.id) + 1}</span>
                     <h2 className="font-serif text-3xl md:text-4xl text-ink">{s.title}</h2>
                   </div>
                   <Accordion type="single" collapsible className="rounded-2xl bg-cream-50 border border-saffron/15 px-5">
