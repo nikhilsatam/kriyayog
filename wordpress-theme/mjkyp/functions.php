@@ -64,10 +64,8 @@ function mjkyp_enqueue_assets() {
     wp_enqueue_style('mjkyp-base', get_stylesheet_uri(), [], MJKYP_VERSION);
     // Main visual stylesheet
     wp_enqueue_style('mjkyp-main', MJKYP_URI . '/assets/css/mjkyp.css', ['mjkyp-base'], MJKYP_VERSION);
-    // Optional smooth scroll (Lenis) from CDN
-    wp_enqueue_script('mjkyp-lenis', 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js', [], '1.1.13', true);
-    // Theme JS
-    wp_enqueue_script('mjkyp-main', MJKYP_URI . '/assets/js/mjkyp.js', ['mjkyp-lenis'], MJKYP_VERSION, true);
+    // Theme JS (native browser smooth scroll only — no Lenis)
+    wp_enqueue_script('mjkyp-main', MJKYP_URI . '/assets/js/mjkyp.js', [], MJKYP_VERSION, true);
     wp_localize_script('mjkyp-main', 'MJKYP', [
         'homeUrl' => esc_url(home_url('/')),
         'ajaxUrl' => esc_url(admin_url('admin-ajax.php')),

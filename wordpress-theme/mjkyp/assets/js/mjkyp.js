@@ -12,14 +12,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // ── Lenis smooth scroll (if loaded & motion allowed)
-  if (!prefersReduced && typeof window.Lenis === 'function') {
-    try {
-      const lenis = new window.Lenis({ duration: 1.15, smoothWheel: true });
-      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-      requestAnimationFrame(raf);
-    } catch (e) { /* noop */ }
-  }
+  // (Lenis smooth scroll removed — native browser scrolling for best performance)
 
   // ── Mobile menu toggle
   const toggle = document.querySelector('.mjkyp-menu-toggle');
