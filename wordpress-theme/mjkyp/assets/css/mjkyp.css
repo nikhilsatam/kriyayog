@@ -103,7 +103,9 @@ p{margin:0 0 1em;color:var(--mjkyp-ink-500)}
 .mjkyp-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:transparent;border-radius:1.25rem;padding:.85rem 1.25rem;transition:all .4s ease}
 .mjkyp-body.scrolled .mjkyp-nav{background:rgba(255,252,246,.78);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(210,57,26,.15);box-shadow:0 20px 60px -30px rgba(210,57,26,.4)}
 .mjkyp-brand-link{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:inherit}
-.mjkyp-brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--mjkyp-cream-50);border:1px solid rgba(210,57,26,.3);box-shadow:0 8px 24px -6px rgba(210,57,26,.4)}
+.mjkyp-brand-link .custom-logo{max-height:44px;width:auto;height:auto;object-fit:contain;display:block}
+.mjkyp-brand-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--mjkyp-cream-50);border:1px solid rgba(210,57,26,.3);box-shadow:0 8px 24px -6px rgba(210,57,26,.4);overflow:hidden}
+.mjkyp-brand-mark img,.mjkyp-brand-mark svg{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
 .mjkyp-brand-name{font-family:var(--mjkyp-font-serif);font-size:1.15rem;line-height:1;color:var(--mjkyp-ink);display:block}
 .mjkyp-brand-name-lg{font-size:1.6rem}
 .mjkyp-brand-tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(210,57,26,.85);display:block;margin-top:3px}
@@ -188,6 +190,16 @@ p{margin:0 0 1em;color:var(--mjkyp-ink-500)}
 
 .mjkyp-widget{margin-bottom:1.4rem}
 .mjkyp-widget-title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,207,0,.8);margin-bottom:.8rem}
+
+/* Footer socials */
+.mjkyp-footer-socials{display:flex;gap:.6rem;margin-top:1.4rem}
+.mjkyp-footer-socials a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(250,245,235,.15);color:rgba(250,245,235,.85);transition:background .25s ease,border-color .25s ease,color .25s ease}
+.mjkyp-footer-socials a:hover{background:var(--mjkyp-saffron);border-color:var(--mjkyp-saffron);color:#fff}
+
+/* Header variants */
+.mjkyp-variant-solid .mjkyp-nav{background:rgba(255,252,246,.96)!important;border:1px solid rgba(210,57,26,.15);backdrop-filter:blur(14px) saturate(140%)}
+.mjkyp-variant-minimal .mjkyp-nav{background:transparent!important;border:0;box-shadow:none}
+.mjkyp-body.scrolled .mjkyp-variant-minimal .mjkyp-nav{border-bottom:1px solid rgba(210,57,26,.2);border-radius:0;box-shadow:none}
 
 /* ── Inputs / forms ──────────────────────────────────────────────── */
 .mjkyp-input,.mjkyp-search-form input[type="search"],.mjkyp-page-body input[type="text"],.mjkyp-page-body input[type="email"],.mjkyp-page-body textarea{

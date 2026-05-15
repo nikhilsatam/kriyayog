@@ -94,10 +94,11 @@ function mjkyp_register_sidebars() {
 add_action('widgets_init', 'mjkyp_register_sidebars');
 
 /**
- * Elementor support
+ * Elementor support + Customizer + helpers
  */
 require_once MJKYP_DIR . '/inc/elementor-support.php';
 require_once MJKYP_DIR . '/inc/template-helpers.php';
+require_once MJKYP_DIR . '/inc/customizer.php';
 
 /**
  * Body classes
