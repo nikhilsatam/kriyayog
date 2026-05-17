@@ -214,19 +214,28 @@ function mjkyp_welcome_notice() {
     if (!current_user_can('edit_theme_options')) return;
     if (get_option('mjkyp_welcome_dismissed')) return;
     $screen = get_current_screen();
-    if (!$screen || $screen->id === 'dashboard' || strpos($screen->id, 'theme') !== false) {
+    if (!$screen) return;
+    $on_welcome_page = ($screen->id === 'appearance_page_mjkyp-welcome');
+    if ($on_welcome_page) return;
+    if ($screen->id === 'dashboard' || strpos($screen->id, 'theme') !== false || strpos($screen->id, 'nav-menus') !== false) {
         $logo_set = has_custom_logo();
         $menu_set = has_nav_menu('primary');
+        $any_pages = (bool) get_page_by_path('home');
         ?>
         <div class="notice notice-info is-dismissible" id="mjkyp-welcome">
           <h3 style="margin:.6em 0 .3em">🪷 <?php esc_html_e('Welcome to MJKYP — Digital Sanctuary', 'mjkyp'); ?></h3>
-          <p><?php esc_html_e('Three quick steps to bring the sanctuary to life:', 'mjkyp'); ?></p>
-          <ol style="margin-left:1.4em">
-            <li><a href="<?php echo esc_url(admin_url('customize.php?autofocus[section]=title_tagline')); ?>"><strong><?php esc_html_e('Upload your logo', 'mjkyp'); ?></strong></a> — <?php esc_html_e('Customize → Site Identity', 'mjkyp'); ?> <?php echo $logo_set ? '<span style="color:#22863a">✓</span>' : ''; ?></li>
-            <li><a href="<?php echo esc_url(admin_url('nav-menus.php')); ?>"><strong><?php esc_html_e('Create & assign menus', 'mjkyp'); ?></strong></a> — <?php esc_html_e('Appearance → Menus (Primary + Footer locations)', 'mjkyp'); ?> <?php echo $menu_set ? '<span style="color:#22863a">✓</span>' : ''; ?></li>
-            <li><a href="<?php echo esc_url(admin_url('customize.php?autofocus[panel]=mjkyp_panel')); ?>"><strong><?php esc_html_e('Tune the header, footer & brand colors', 'mjkyp'); ?></strong></a> — <?php esc_html_e('Customize → MJKYP — Sanctuary', 'mjkyp'); ?></li>
-          </ol>
-          <p><a class="button button-primary" href="<?php echo esc_url(admin_url('customize.php?autofocus[panel]=mjkyp_panel')); ?>"><?php esc_html_e('Open Customizer', 'mjkyp'); ?></a> <a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('?mjkyp_welcome_dismiss=1'), 'mjkyp_welcome')); ?>"><?php esc_html_e('Dismiss', 'mjkyp'); ?></a></p>
+          <?php if (!$any_pages) : ?>
+            <p><strong><?php esc_html_e('Quick start:', 'mjkyp'); ?></strong> <?php esc_html_e('Install all sample pages, posts and menus with one click.', 'mjkyp'); ?></p>
+            <p><a class="button button-primary button-large" href="<?php echo esc_url(admin_url('themes.php?page=mjkyp-welcome')); ?>">⚡ <?php esc_html_e('Open MJKYP Setup', 'mjkyp'); ?></a></p>
+          <?php else : ?>
+            <p><?php esc_html_e('Three quick checkpoints:', 'mjkyp'); ?></p>
+            <ol style="margin-left:1.4em">
+              <li><a href="<?php echo esc_url(admin_url('customize.php?autofocus[section]=title_tagline')); ?>"><?php esc_html_e('Upload your logo', 'mjkyp'); ?></a> <?php echo $logo_set ? '<span style="color:#22863a">✓</span>' : ''; ?></li>
+              <li><a href="<?php echo esc_url(admin_url('nav-menus.php')); ?>"><?php esc_html_e('Edit menus', 'mjkyp'); ?></a> <?php echo $menu_set ? '<span style="color:#22863a">✓ assigned</span>' : ''; ?></li>
+              <li><a href="<?php echo esc_url(admin_url('customize.php?autofocus[panel]=mjkyp_panel')); ?>"><?php esc_html_e('Tune header, footer &amp; colors', 'mjkyp'); ?></a></li>
+            </ol>
+            <p><a class="button" href="<?php echo esc_url(admin_url('themes.php?page=mjkyp-welcome')); ?>"><?php esc_html_e('Open MJKYP Setup', 'mjkyp'); ?></a> <a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('?mjkyp_welcome_dismiss=1'), 'mjkyp_welcome')); ?>"><?php esc_html_e('Dismiss', 'mjkyp'); ?></a></p>
+          <?php endif; ?>
         </div>
         <?php
     }

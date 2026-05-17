@@ -97,6 +97,7 @@ add_action('widgets_init', 'mjkyp_register_sidebars');
 require_once MJKYP_DIR . '/inc/elementor-support.php';
 require_once MJKYP_DIR . '/inc/template-helpers.php';
 require_once MJKYP_DIR . '/inc/customizer.php';
+require_once MJKYP_DIR . '/inc/starter-content.php';
 
 /**
  * Body classes
