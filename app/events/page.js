@@ -30,7 +30,7 @@ const Page = () => {
                     <div className="text-xs uppercase tracking-[0.2em] text-ink-500 flex items-center gap-2"><Calendar className="w-3.5 h-3.5" />{e.date}</div>
                     <h3 className="mt-2 font-serif text-2xl md:text-3xl text-ink group-hover:text-saffron">{e.title}</h3>
                     <p className="mt-3 text-ink-500">{e.summary}</p>
-                    <div className="mt-5 inline-flex items-center gap-1.5 text-saffron text-sm">{e.cta} <ArrowUpRight className="w-3.5 h-3.5" /></div>
+                    <div className="mt-5 inline-flex items-center gap-1.5 text-saffron text-sm font-medium">Learn more <ArrowUpRight className="w-3.5 h-3.5" /></div>
                   </div>
                 </Link>
               </Item>

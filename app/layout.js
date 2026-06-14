@@ -1,6 +1,8 @@
 import './globals.css';
 import FloatingNavbar from '@/components/site/FloatingNavbar';
 import Footer from '@/components/site/Footer';
+import LenisProvider from '@/components/site/LenisProvider';
+import LotusBackground from '@/components/site/LotusBackground';
 import { Toaster } from '@/components/ui/sonner';
 
 export const metadata = {
@@ -12,11 +14,16 @@ export const metadata = {
 const App = ({ children }) => {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen bg-paper text-foreground antialiased">
-        <FloatingNavbar />
-        <main className="pt-0">{children}</main>
-        <Footer />
-        <Toaster />
+      <body className="min-h-screen text-foreground antialiased">
+        <LotusBackground />
+        <div className="relative" style={{ zIndex: 1 }}>
+          <LenisProvider>
+            <FloatingNavbar />
+            <main className="pt-0">{children}</main>
+            <Footer />
+          </LenisProvider>
+          <Toaster />
+        </div>
       </body>
     </html>
   );

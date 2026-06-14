@@ -26,11 +26,11 @@ export default function FloatingNavbar() {
           <Link href="/" className="flex items-center gap-3 group">
             <span className="relative grid place-items-center w-11 h-11 rounded-full overflow-hidden ring-1 ring-saffron/30 shadow-[0_8px_24px_-6px_rgba(210,57,26,0.5)]">
               <span className="absolute inset-0 rounded-full animate-glow-pulse bg-gold/40 blur-md -z-10" />
-              <Image src={SITE.logo} alt="MJKYP" width={44} height={44} className="object-cover" />
+              <Image src={SITE.logo} alt="Himalayan Kriya Yogi Abhijitnath" width={44} height={44} className="object-cover" />
             </span>
             <div className="leading-tight">
               <div className="font-serif text-lg tracking-tight text-ink">{SITE.name}</div>
-              <div className="text-[10px] uppercase tracking-[0.22em] text-saffron/80">Digital Sanctuary</div>
+              <div className="text-[10px] uppercase tracking-[0.22em] text-saffron/80"></div>
             </div>
           </Link>
 
@@ -48,16 +48,16 @@ export default function FloatingNavbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.18 }}
-                      className="absolute left-1/2 -translate-x-1/2 mt-2 w-[640px] rounded-2xl border border-saffron/20 bg-cream-50/95 backdrop-blur-xl shadow-2xl p-6 grid grid-cols-2 gap-6"
+                      className="absolute left-0 mt-2 w-[380px] rounded-2xl border border-saffron/20 bg-cream-50/95 backdrop-blur-xl shadow-2xl p-4 grid grid-cols-2 gap-3"
                     >
                       {n.columns.map((col) => (
                         <div key={col.title}>
-                          <div className="text-[11px] uppercase tracking-[0.2em] text-saffron mb-3">{col.title}</div>
-                          <ul className="space-y-1">
+                          <div className="text-[10px] uppercase tracking-[0.2em] text-saffron mb-2">{col.title}</div>
+                          <ul className="space-y-0.5">
                             {col.items.map((it) => (
                               <li key={it.href}>
-                                <Link href={it.href} className="group block rounded-lg px-3 py-2 hover:bg-saffron/5">
-                                  <div className="font-serif text-base text-ink group-hover:text-saffron transition-colors">{it.label}</div>
+                                <Link href={it.href} className="group block rounded-lg px-2 py-1.5 hover:bg-saffron/5">
+                                  <div className="font-serif text-sm text-ink group-hover:text-saffron transition-colors">{it.label}</div>
                                   {it.hint && <div className="text-xs text-ink-500">{it.hint}</div>}
                                 </Link>
                               </li>
@@ -76,7 +76,7 @@ export default function FloatingNavbar() {
             <button onClick={() => setLang(l => l === 'EN' ? 'HI' : l === 'HI' ? 'MR' : 'EN')} className="flex items-center gap-1.5 px-3 py-2 rounded-full border border-saffron/25 text-xs text-ink-700 hover:bg-saffron/5">
               <Globe className="w-3.5 h-3.5" /> {lang}
             </button>
-            <Link href="/events" className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-saffron to-saffron-600 text-white text-sm px-4 py-2 shadow-[0_10px_30px_-10px_rgba(210,57,26,0.7)] hover:opacity-95">Join Satsang</Link>
+            <a href="https://www.youtube.com/@KriyaYogiAbhijitnath/streams" target="_blank" rel="noreferrer" className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-saffron to-saffron-600 text-white text-sm px-4 py-2 shadow-[0_10px_30px_-10px_rgba(210,57,26,0.7)] hover:opacity-95">Join Satsang</a>
           </div>
 
           <button className="lg:hidden p-2 rounded-lg text-ink" onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></button>
@@ -106,7 +106,7 @@ export default function FloatingNavbar() {
                   </li>
                 ))}
               </ul>
-              <Link href="/events" onClick={() => setOpen(false)} className="mt-8 inline-flex items-center justify-center w-full rounded-full bg-gradient-to-r from-saffron to-saffron-600 text-white px-5 py-3">Join Satsang</Link>
+              <a href="https://www.youtube.com/@KriyaYogiAbhijitnath/streams" target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="mt-8 inline-flex items-center justify-center w-full rounded-full bg-gradient-to-r from-saffron to-saffron-600 text-white px-5 py-3">Join Satsang</a>
             </motion.aside>
           </motion.div>
         )}
