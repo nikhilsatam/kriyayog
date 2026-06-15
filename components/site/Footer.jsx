@@ -78,8 +78,8 @@ export default function Footer() {
           {/* Brand + Social */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3">
-              <span className="relative grid place-items-center w-10 h-10 rounded-full overflow-hidden ring-1 ring-gold/60 shadow-[0_6px_20px_-6px_rgba(255,207,0,0.5)]">
-                <Image src={SITE.logo} alt="Himalayan Kriya Yogi Abhijitnath" width={40} height={40} className="object-cover" />
+              <span className="relative grid place-items-center w-11 h-11 rounded-full overflow-hidden ring-1 ring-gold/60 shadow-[0_6px_20px_-6px_rgba(255,207,0,0.5)]">
+                <Image src={SITE.logo} alt="Himalayan Kriya Yogi Abhijitnath" width={44} height={44} className="object-cover" />
               </span>
               <div>
                 <div className="font-serif text-lg text-cream-50 leading-tight">{SITE.name}</div>

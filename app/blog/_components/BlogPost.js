@@ -1,14 +1,11 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound, useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ARTICLES } from '@/lib/content';
 import { ArrowLeft, Clock, ArrowUpRight } from 'lucide-react';
 
-const Page = () => {
-  const params = useParams();
-  const a = ARTICLES.find(x => x.slug === params.slug);
+const BlogPost = ({ a }) => {
   const [p, setP] = useState(0);
   useEffect(() => {
     const onScroll = () => {
@@ -19,7 +16,6 @@ const Page = () => {
     document.addEventListener('scroll', onScroll, { passive: true });
     return () => document.removeEventListener('scroll', onScroll);
   }, []);
-  if (!a) return notFound();
   const related = ARTICLES.filter(x => x.slug !== a.slug).slice(0, 3);
   return (
     <article>
@@ -44,7 +40,7 @@ const Page = () => {
         <div className="container max-w-3xl prose-spiritual">
           <p className="text-lg text-ink-500 leading-[1.85] mb-6">A reflection unfolds the way a flower opens — quietly, at its own pace. We sit with this thought, return to the breath, and let the words arrange themselves around what is already known inside us.</p>
           <p className="text-lg text-ink-500 leading-[1.85] mb-6">The lineage does not ask us to believe anything. It asks us to sit, to listen, and to keep showing up. Out of that simple regularity, a kind of inner climate begins to form — patient, attentive, gently undone.</p>
-          <blockquote className="my-10 border-l-2 border-saffron pl-6 font-serif italic text-2xl text-ink">“Where the breath becomes prayer, Kriya begins.”</blockquote>
+          <blockquote className="my-10 border-l-2 border-saffron pl-6 font-serif italic text-2xl text-ink">&ldquo;Where the breath becomes prayer, Kriya begins.&rdquo;</blockquote>
           <p className="text-lg text-ink-500 leading-[1.85] mb-6">Whatever the doorway — Kriya, mantra, devotion, walking — the destination is the same: the still place that was never not here. Welcome home.</p>
         </div>
       </section>
@@ -69,4 +65,4 @@ const Page = () => {
   );
 };
 
-export default Page;
+export default BlogPost;

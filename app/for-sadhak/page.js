@@ -46,7 +46,7 @@ export default function ForSadhakPage() {
       <section className="relative pt-36 pb-20 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image
-            src="https://images.unsplash.com/photo-1607551848581-7ee851bf978b"
+            src="/home-abhijitnath.jpeg"
             alt="For Sadhak"
             fill
             className="object-cover opacity-20"

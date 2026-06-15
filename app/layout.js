@@ -6,9 +6,9 @@ import LotusBackground from '@/components/site/LotusBackground';
 import { Toaster } from '@/components/ui/sonner';
 
 export const metadata = {
-  title: 'MJKYP — Digital Sanctuary for Kriya Yoga & Inner Awakening',
+  title: 'Abhijitnath Dada — Digital Sanctuary for Kriya Yoga & Inner Awakening',
   description: 'Mahavatar Jyoti Kriya Yog Parivar — a digital sanctuary for satsang, kriya, and the timeless lineage of Himalayan Kriya Yogi Abhijitnath Dada.',
-  openGraph: { title: 'MJKYP — Digital Sanctuary', description: 'Return to the silence already breathing you.' }
+  openGraph: { title: 'Abhijitnath Dada — Digital Sanctuary', description: 'Return to the silence already breathing you.' }
 };
 
 const App = ({ children }) => {
